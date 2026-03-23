@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row align-items-center mb-5">
+    <div class="col-md-6 text-center text-md-start">
+        <h1 class="display-4 fw-bold text-success">Cognitive Farming Assistance System</h1>
+        <p class="lead text-muted">Empowering farmers with Artificial Intelligence to make data-driven decisions and improve crop yields.</p>
+        <a href="{{ url_for('main.crop_recommendation') }}" class="btn btn-success btn-lg mt-3 shadow-sm">Get Started</a>
+    </div>
+    <div class="col-md-6 text-center">
+        <!-- Using a placeholder pattern to make it look active -->
+        <img src="https://images.unsplash.com/photo-1592982537447-6f2a6a0c5c56?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w1MjU3MDF8MHwxfHNlYXJjaHw0fHxmYXJtaW5nfGVufDB8fHx8MTcyNDA2Njk2M3ww&ixlib=rb-4.0.3&q=80&w=600" alt="Farming" class="img-fluid rounded-4 shadow-lg" style="max-height: 400px; object-fit: cover;">
+    </div>
+</div>
+
+<div class="row text-center mt-5">
+    <div class="col-lg-3 col-md-6 mb-4">
+        <div class="card h-100 border-0 shadow-sm feature-card">
+            <div class="card-body">
+                <h1 class="text-success display-5">🌱</h1>
+                <h5 class="card-title fw-bold">Crop Recommendation</h5>
+                <p class="card-text text-muted">Identify the best crop to grow tailored to your soil attributes.</p>
+                <a href="{{ url_for('main.crop_recommendation') }}" class="stretched-link"></a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-md-6 mb-4">
+        <div class="card h-100 border-0 shadow-sm feature-card">
+            <div class="card-body">
+                <h1 class="text-warning display-5">🧪</h1>
+                <h5 class="card-title fw-bold">Fertilizer Suggester</h5>
+                <p class="card-text text-muted">Get to know what fertilizer fits your crop perfectly.</p>
+                <a href="{{ url_for('main.fertilizer_recommendation') }}" class="stretched-link"></a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-md-6 mb-4">
+        <div class="card h-100 border-0 shadow-sm feature-card">
+            <div class="card-body">
+                <h1 class="text-danger display-5">🍂</h1>
+                <h5 class="card-title fw-bold">Disease Detection</h5>
+                <p class="card-text text-muted">Upload an image of a leaf to identify diseases instantly.</p>
+                <a href="{{ url_for('main.disease_detection') }}" class="stretched-link"></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-md-6 mb-4">
+        <div class="card h-100 border-0 shadow-sm feature-card">
+            <div class="card-body">
+                <h1 class="text-info display-5">🌤️</h1>
+                <h5 class="card-title fw-bold">Weather Advisory</h5>
+                <p class="card-text text-muted">Keep track of local weather anomalies and updates.</p>
+                <a href="{{ url_for('main.weather_dashboard') }}" class="stretched-link"></a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0 mt-4 form-card">
+            <div class="card-header bg-success text-white">
+                <h3 class="mb-0">🌱 Crop Recommendation</h3>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" action="{{ url_for('main.crop_recommendation') }}">
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Nitrogen (N)</label>
+                            <input type="number" step="any" class="form-control" name="nitrogen" required placeholder="e.g. 90">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Phosphorus (P)</label>
+                            <input type="number" step="any" class="form-control" name="phosphorus" required placeholder="e.g. 42">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Potassium (K)</label>
+                            <input type="number" step="any" class="form-control" name="potassium" required placeholder="e.g. 43">
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">Temperature (°C)</label>
+                            <input type="number" step="any" class="form-control" name="temperature" required placeholder="20.8">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">Humidity (%)</label>
+                            <input type="number" step="any" class="form-control" name="humidity" required placeholder="82.0">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">pH Level</label>
+                            <input type="number" step="any" class="form-control" name="ph" required placeholder="6.5">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">Rainfall (mm)</label>
+                            <input type="number" step="any" class="form-control" name="rainfall" required placeholder="202.9">
+                        </div>
+                    </div>
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-success btn-lg">Predict Crop</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        {% if result %}
+        <div class="alert alert-success mt-4 text-center shadow-sm">
+            <h4>Recommended Crop: <span class="fw-bold text-uppercase">{{ result }}</span></h4>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

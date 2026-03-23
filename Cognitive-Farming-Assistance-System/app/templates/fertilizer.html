@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 mt-4 form-card">
+            <div class="card-header bg-warning text-dark">
+                <h3 class="mb-0">🧪 Fertilizer Recommendation</h3>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" action="{{ url_for('main.fertilizer_recommendation') }}">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Nitrogen (N)</label>
+                        <input type="number" class="form-control" name="nitrogen" required placeholder="e.g. 37">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Phosphorus (P)</label>
+                        <input type="number" class="form-control" name="phosphorus" required placeholder="e.g. 0">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Potassium (K)</label>
+                        <input type="number" class="form-control" name="potassium" required placeholder="e.g. 0">
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Crop Type</label>
+                        <select class="form-select" name="crop_type" required>
+                            <option value="" disabled selected>Select crop type</option>
+                            <option value="rice">Rice</option>
+                            <option value="maize">Maize</option>
+                            <option value="chickpea">Chickpea</option>
+                            <option value="kidneybeans">Kidneybeans</option>
+                            <option value="pigeonpeas">Pigeonpeas</option>
+                            <option value="mothbeans">Mothbeans</option>
+                            <option value="mungbean">Mungbean</option>
+                            <option value="blackgram">Blackgram</option>
+                            <option value="lentil">Lentil</option>
+                            <option value="pomegranate">Pomegranate</option>
+                            <option value="banana">Banana</option>
+                            <option value="mango">Mango</option>
+                            <option value="grapes">Grapes</option>
+                            <option value="watermelon">Watermelon</option>
+                            <option value="muskmelon">Muskmelon</option>
+                            <option value="apple">Apple</option>
+                            <option value="orange">Orange</option>
+                            <option value="papaya">Papaya</option>
+                            <option value="coconut">Coconut</option>
+                            <option value="cotton">Cotton</option>
+                            <option value="jute">Jute</option>
+                            <option value="coffee">Coffee</option>
+                        </select>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-warning btn-lg">Recommend Fertilizer</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        {% if result %}
+        <div class="alert alert-warning mt-4 text-center shadow-sm text-dark">
+            <h4>Suggested Fertilizer: <span class="fw-bold">{{ result }}</span></h4>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

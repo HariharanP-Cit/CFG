@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 mt-4 form-card">
+            <div class="card-header bg-danger text-white">
+                <h3 class="mb-0">🍂 Plant Disease Detection</h3>
+            </div>
+            <div class="card-body p-4 text-center">
+                <p class="text-muted mb-4">Upload an image of the diseased plant leaf (e.g. Tomato, Potato, Apple, Corn) to identify the disease.</p>
+                <form method="POST" action="{{ url_for('main.disease_detection') }}" enctype="multipart/form-data">
+                    <div class="mb-4 text-start">
+                        <label class="form-label fw-bold">Select Leaf Image (.jpg, .png)</label>
+                        <input class="form-control" type="file" id="imageFile" name="file" accept="image/*" required onchange="previewImage(event)">
+                    </div>
+                    
+                    <div id="imagePreviewContainer" class="mb-4 d-none">
+                        <img id="imagePreview" src="#" alt="Image Preview" class="img-fluid rounded shadow-sm" style="max-height: 250px;">
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-danger btn-lg">Detect Disease</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        {% if result %}
+        <div class="alert alert-danger mt-4 text-center shadow-sm">
+            <h4>Detection Result: <br><span class="fw-bold fs-3">{{ result }}</span></h4>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 mt-4 form-card">
+            <div class="card-header bg-info text-white">
+                <h3 class="mb-0">🌤️ Weather Advisory</h3>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" action="{{ url_for('main.weather_dashboard') }}">
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Enter City Name</label>
+                        <input type="text" class="form-control form-control-lg" name="city" required placeholder="e.g. Pune, Chennai, Delhi">
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-info btn-lg text-white font-weight-bold">Check Weather</button>
+                    </div>
+                </form>
+
+                {% if weather %}
+                <div class="mt-5 text-center">
+                    <h2 class="display-6 fw-bold text-dark">{{ weather.city }}</h2>
+                    <h1 class="display-1 text-info fw-bold">{{ weather.temperature }}°C</h1>
+                    <p class="lead text-capitalize text-muted">{{ weather.description }}</p>
+                    <hr>
+                    <div class="row">
+                        <div class="col-6">
+                            <h5 class="text-muted">Humidity</h5>
+                            <h3 class="fw-bold">{{ weather.humidity }}%</h3>
+                        </div>
+                        <div class="col-6">
+                            <h5 class="text-muted">Status</h5>
+                            <h3 class="fw-bold text-capitalize">
+                                {% if 'rain' in weather.description.lower() %}
+                                    🌧️ Rain Alert
+                                {% elif 'clear' in weather.description.lower() %}
+                                    ☀️ Clear
+                                {% else %}
+                                    ☁️ Cloudy
+                                {% endif %}
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
